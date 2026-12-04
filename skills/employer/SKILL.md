@@ -55,7 +55,7 @@ Ask the user: *"Do you have a Himalayas account, or would you like to create one
 
 - **Has an account** — they can connect it for full employer features (job management, messaging candidates, company profile). When they try an employer tool, the MCP will automatically trigger an OAuth flow — a browser window will open to authorize their Himalayas account. No manual login step needed.
 - **No account, wants one** — send them to himalayas.app/signup to create a free employer account. Once created, the OAuth flow will connect it automatically when they first use an employer tool.
-- **No account, just exploring** — that's fine. These tools work without any account: `post_job_public`, `get_salary_data`, `get_remote_work_statistics`, `search_jobs`, `search_companies`, `get_company_details`. Start with those.
+- **No account, just exploring** — that's fine. These tools work without any account: `get_salary_data`, `get_remote_work_statistics`, `search_jobs`, `search_companies`, `get_company_details`. Start with those.
 
 Once setup is confirmed, proceed with the user's actual goal.
 
@@ -86,9 +86,8 @@ You have access to the Himalayas MCP server at `https://mcp.himalayas.app/mcp` w
 - **`add_company_perk`** — Add a perk. Required: title (3-50 chars), category, description (15-450 chars). Categories: Company Culture, Compensation, Health and Wellness, Learning and Development, Office Life and Perks, Time Off and Flexibility, Retirement and Financial, Family and Parenting, Travel and Relocation, Equity and Ownership.
 - **`remove_company_perk`** — Remove a perk by ID.
 
-### Public job posting (no account needed)
+### Public payment status checks (no account needed)
 
-- **`post_job_public`** — Post a job without a Himalayas account. Required: customer_email, company_name, company_url, title, description, employment_type, seniority, app_link_or_email. Email domain must match company URL domain. Returns Stripe checkout URL for payment.
 - **`check_job_payment_status`** — Check Stripe payment status by session_id. No auth required.
 
 ### Talent sourcing (Himalayas account required)

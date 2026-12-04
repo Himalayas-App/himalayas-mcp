@@ -4,7 +4,7 @@ Remote jobs: job search, salary data and application tracking, or post a job and
 
 **Server URL:** `https://mcp.himalayas.app/mcp` (Streamable HTTP)
 
-The Himalayas MCP server connects AI assistants to the [Himalayas](https://himalayas.app) remote jobs marketplace in real time. It has 79 tools: 13 public tools that need no account, 46 tools for job seekers and 20 tools for employers. Sign-in uses OAuth in your browser. There is no API key, and clients with native remote MCP support need no Node.js and no `mcp-remote`.
+The Himalayas MCP server connects AI assistants to the [Himalayas](https://himalayas.app) remote jobs marketplace in real time. Its catalog includes 78 tools. Of these, 12 are public, 46 are for job seekers and 20 are for employers. Sign-in uses OAuth in your browser. There is no API key, and clients with native remote MCP support need no Node.js and no `mcp-remote`.
 
 The old SSE endpoint (`/sse`) is retired and returns `410 Gone`.
 
@@ -26,7 +26,7 @@ The old SSE endpoint (`/sse`) is retired and returns `410 Gone`.
 - "Find React developers in Canada who are open to new roles"
 - "Message this candidate about our React role"
 
-Jobs are free to post and are reviewed before they go live. Optional paid extras (sticky placement, newsletter feature) return a Stripe checkout link. Companies without a Himalayas account can post a paid job with `post_job_public`. For the employer workflow, see [How to Hire Remote Talent with AI](https://himalayas.app/docs/hire-with-ai).
+Jobs are free to post and are reviewed before they go live. Optional paid extras (sticky placement, newsletter feature) return a Stripe checkout link. For the employer workflow, see [How to Hire Remote Talent with AI](https://himalayas.app/docs/hire-with-ai).
 
 ## Setup
 
@@ -146,7 +146,7 @@ The [Himalayas plugin](https://github.com/Himalayas-App/himalayas-plugin) adds t
 
 ## Authentication
 
-Public tools need no account: job search and job details, related jobs, companies, salary data, remote work statistics, the country name helper, feedback, and public job posting with its payment check.
+Public tools need no account: job search and job details, related jobs, companies, salary data, remote work statistics, the country name helper, feedback, and job payment status checks.
 
 Every other tool needs a free Himalayas account. That includes talent search (`search_talent` and `get_talent_profile`): an anonymous call returns "Authentication required". Employer tools also need an account linked to a company.
 
@@ -154,14 +154,14 @@ Sign-in uses OAuth 2.1 with PKCE (S256). Clients can identify themselves with a 
 
 ## Tool Reference
 
-79 tools, from the server's live `tools/list`.
+An anonymous `tools/list` request returns the 12 public tools. The full catalog includes 66 account tools as well.
 
 <details>
-<summary><strong>Public tools (13, no account needed)</strong></summary>
+<summary><strong>Public tools (12, no account needed)</strong></summary>
 
 | Tool | Purpose |
 |---|---|
-| `search_jobs` | Search remote jobs by title, skill or keyword, with filters for country, worldwide, seniority, employment type, salary, markets, benefits and companies |
+| `search_jobs` | Search remote jobs by title, skill or keyword, with filters for country, worldwide, seniority, employment type, salary, markets, benefits and companies. Set `hide_ai_training: true` to leave out AI training roles. Omit it or use `false` to include them. |
 | `get_jobs` | Browse the latest remote jobs, optionally by country or worldwide |
 | `get_job_details` | Full details for one job, including description, requirements and salary |
 | `get_related_jobs` | Jobs similar to a given job, by skills, location and category |
@@ -172,7 +172,6 @@ Sign-in uses OAuth 2.1 with PKCE (S256). Clients can identify themselves with a 
 | `get_remote_work_statistics` | Top skills, job categories, industries or countries by job or company count |
 | `get_correct_country_name` | Resolve a country name to the format Himalayas filters accept |
 | `submit_feedback` | Send a problem report to the Himalayas engineering team |
-| `post_job_public` | Post a paid job without an account; returns a Stripe checkout link |
 | `check_job_payment_status` | Check a job posting's payment status by checkout session id |
 
 </details>

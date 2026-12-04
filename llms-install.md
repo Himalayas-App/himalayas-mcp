@@ -35,6 +35,6 @@ The profile, application tracker, tailored resumes and cover letters, interview 
 
 ## Verify
 
-After connecting, the server lists 79 tools. Calling `search_jobs` with `{"keyword": "product manager"}` returns current remote jobs.
+Before sign-in, the server lists 12 public tools. Calling `search_jobs` with `{"keyword": "product manager"}` returns current remote jobs.
 
 Full setup for other clients: https://himalayas.app/docs/remote-jobs-mcp
